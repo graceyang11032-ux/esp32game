@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs>
+  <style>
+    .bg{fill:#f3f6fb}.panel{fill:#fff;stroke:#a9bdd4;stroke-width:1.5}.head{fill:#dbe8f5}.title{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:38px;font-weight:700;fill:#152a45}.subtitle{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:17px;fill:#52647a}.ptitle{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:21px;font-weight:700;fill:#162c47}.th{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:15px;font-weight:700;fill:#1a2d43}.td{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:15px;fill:#1c3149}.boardText{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:14px;fill:#d9e5f1}.small{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:13px;fill:#314960}.tiny{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:12px;fill:#52647a}.map{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:14px;font-weight:600;fill:#20354d}.white{fill:#fff}.power{fill:#ffe2a0}.sig{fill:#bcebd0}.opt{fill:#decdf7}.nc{fill:#e8edf3}.line{stroke:#fff;stroke-width:1.5}.board{fill:#203d60;stroke:#efae24;stroke-width:4}.pad{fill:#eeb52d}.chip{fill:#142b47;stroke:#94abc2;stroke-width:1.5}.card{fill:#eef3f9;stroke:#d3deea;stroke-width:1}.foot{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:15px;fill:#21364d}
+  </style>
+</defs>
+<rect class="bg" width="1600" height="900"/>
+<text class="title" x="36" y="58">太空射擊遊戲機｜完整接線圖</text>
+<text class="subtitle" x="38" y="91">NodeMCU-32S · MSP4031 / ST7796S · 三個按鈕 · 搖桿 · 無源蜂鳴器 · OLED</text>
+<rect x="1270" y="35" width="290" height="40" rx="9" fill="#e9f4ed" stroke="#9bc9ab"/><text x="1415" y="61" text-anchor="middle" class="small" font-weight="700">依參考圖 GPIO 配置</text>
+
+<!-- Left panel: display -->
+<rect class="panel" x="30" y="125" width="505" height="690" rx="4"/>
+<text class="ptitle" x="48" y="160">4 吋 TFT（MSP4031 / ST7796S）</text>
+<!-- header -->
+<rect class="head" x="46" y="178" width="473" height="40"/>
+<text class="th" x="57" y="204">Pin</text><text class="th" x="102" y="204">TFT 腳位</text><text class="th" x="225" y="204">ESP32</text><text class="th" x="335" y="204">功能</text>
+<!-- row helper rectangles -->
+<g>
+<rect class="power" x="46" y="218" width="473" height="39"/><rect class="line" x="46" y="218" width="473" height="39" fill="none"/><text class="td" x="57" y="243">1</text><text class="td" x="102" y="243">VCC</text><text class="td" x="225" y="243" font-weight="700" fill="#945800">5V / VIN</text><text class="td" x="335" y="243">顯示供電</text>
+<rect x="46" y="257" width="473" height="39" fill="#f7f9fc"/><text class="td" x="57" y="282">2</text><text class="td" x="102" y="282">GND</text><text class="td" x="225" y="282">GND</text><text class="td" x="335" y="282">共地</text>
+<rect class="sig" x="46" y="296" width="473" height="39"/><text class="td" x="57" y="321">3</text><text class="td" x="102" y="321">LCD_CS</text><text class="td" x="225" y="321" font-weight="700">GPIO14</text><text class="td" x="335" y="321">片選</text>
+<rect x="46" y="335" width="473" height="39" fill="#f7f9fc"/><text class="td" x="57" y="360">4</text><text class="td" x="102" y="360">LCD_RST</text><text class="td" x="225" y="360">GPIO22</text><text class="td" x="335" y="360">重置</text>
+<rect class="sig" x="46" y="374" width="473" height="39"/><text class="td" x="57" y="399">5</text><text class="td" x="102" y="399">LCD_RS</text><text class="td" x="225" y="399" font-weight="700">GPIO21</text><text class="td" x="335" y="399">命令／資料</text>
+<rect x="46" y="413" width="473" height="39" fill="#f7f9fc"/><text class="td" x="57" y="438">6</text><text class="td" x="102" y="438">SDI / MOSI</text><text class="td" x="225" y="438">GPIO23</text><text class="td" x="335" y="438">傳資料</text>
+<rect class="sig" x="46" y="452" width="473" height="39"/><text class="td" x="57" y="477">7</text><text class="td" x="102" y="477">SCK</text><text class="td" x="225" y="477" font-weight="700">GPIO18</text><text class="td" x="335" y="477">時脈</text>
+<rect class="nc" x="46" y="491" width="473" height="39"/><text class="td" x="57" y="516">8</text><text class="td" x="102" y="516">LED / BL</text><text class="td" x="225" y="516">NC*</text><text class="td" x="335" y="516">背光控制未接</text>
+<rect x="46" y="530" width="473" height="39" fill="#f7f9fc"/><text class="td" x="57" y="555">9</text><text class="td" x="102" y="555">SDO / MISO</text><text class="td" x="225" y="555">GPIO19</text><text class="td" x="335" y="555">讀資料（選）</text>
+<rect class="nc" x="46" y="569" width="473" height="39"/><text class="td" x="57" y="594">10–13</text><text class="td" x="102" y="594">CTP_* 觸控</text><text class="td" x="225" y="594">NC</text><text class="td" x="335" y="594">不接觸控</text>
+<rect x="46" y="608" width="473" height="39" fill="#f7f9fc"/><text class="td" x="57" y="633">14</text><text class="td" x="102" y="633">SD_CS</text><text class="td" x="225" y="633">NC</text><text class="td" x="335" y="633">未用 SD</text>
+<path d="M92 178V647 M215 178V647 M325 178V647" stroke="#d4dfeb" stroke-width="1"/>
+</g>
+<rect x="46" y="666" width="473" height="125" rx="8" fill="#eaf0f7"/>
+<text class="small" x="63" y="693" font-weight="700">供電與未用腳位</text>
+<text class="small" x="63" y="718">• TFT VCC 接 5V / VIN；各 GND 共接。</text>
+<text class="small" x="63" y="742">• LED、觸控、SD_CS 依參考圖留空。</text>
+<text class="tiny" x="63" y="768">* 若背光不亮，查模組版本手冊的 LED 控制接法。</text>
+
+<!-- Center panel -->
+<rect class="panel" x="552" y="125" width="440" height="690" rx="4"/>
+<text class="ptitle" x="772" y="160" text-anchor="middle">NodeMCU-32S（GPIO）</text>
+<!-- stylized board -->
+<rect class="board" x="646" y="190" width="252" height="310" rx="14"/>
+<rect x="660" y="207" width="224" height="27" rx="4" fill="#f3bf46"/><text x="772" y="226" text-anchor="middle" class="small" font-weight="700" fill="#18304b">ANTENNA</text>
+<rect class="chip" x="680" y="252" width="184" height="136" rx="6"/>
+<text x="772" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#fff">ESP32</text><text x="772" y="331" text-anchor="middle" class="boardText">WROOM-32</text><text x="772" y="360" text-anchor="middle" class="boardText" fill="#f6c352">38 PIN</text>
+<rect x="704" y="420" width="136" height="48" rx="3" fill="#becada"/><text x="772" y="450" text-anchor="middle" class="small" font-weight="700">USB</text>
+<!-- center mapping cards -->
+<rect class="card" x="574" y="518" width="396" height="50" rx="6"/><rect x="574" y="518" width="8" height="50" rx="4" fill="#42a778"/><text class="map" x="593" y="540">TFT 控制</text><text class="small" x="675" y="540">CS 14 · RST 22 · RS 21</text><text class="small" x="675" y="559">MOSI 23 · SCK 18 · MISO 19</text>
+<rect class="card" x="574" y="576" width="396" height="50" rx="6"/><rect x="574" y="576" width="8" height="50" rx="4" fill="#42a778"/><text class="map" x="593" y="598">搖桿／按鈕</text><text class="small" x="690" y="598">VRx 34 · VRy 35 · SW 25</text><text class="small" x="690" y="617">A 26 · B 27 · C 33</text>
+<rect class="card" x="574" y="634" width="396" height="42" rx="6"/><rect x="574" y="634" width="8" height="42" rx="4" fill="#8e68c5"/><text class="map" x="593" y="661">OLED I²C</text><text class="small" x="690" y="661">SDA 32 · SCL 17</text>
+<rect class="card" x="574" y="684" width="396" height="42" rx="6"/><rect x="574" y="684" width="8" height="42" rx="4" fill="#42a778"/><text class="map" x="593" y="711">蜂鳴器</text><text class="small" x="690" y="711">GPIO13 · GND</text>
+<rect class="card" x="574" y="734" width="396" height="56" rx="6"/><rect x="574" y="734" width="8" height="56" rx="4" fill="#dda833"/><text class="map" x="593" y="758">電源</text><text class="small" x="650" y="758">TFT 5V/VIN · 模組 3V3</text><text class="small" x="650" y="780">所有 GND 共地</text>
+
+<!-- Right panel -->
+<rect class="panel" x="1009" y="125" width="561" height="690" rx="4"/>
+<text class="ptitle" x="1026" y="160">搖桿、按鈕、蜂鳴器、OLED</text>
+<rect class="head" x="1025" y="178" width="529" height="39"/>
+<text class="th" x="1036" y="203">元件</text><text class="th" x="1125" y="203">腳位</text><text class="th" x="1235" y="203">ESP32</text><text class="th" x="1348" y="203">功能</text>
+<!-- rows 15 x 36 -->
+<g>
+<rect x="1025" y="217" width="529" height="36" fill="#f3f6fa"/><text class="td" x="1036" y="241">搖桿</text><text class="td" x="1125" y="241">VCC</text><text class="td" x="1235" y="241" fill="#955d00">3.3V</text><text class="td" x="1348" y="241">供電</text>
+<rect x="1025" y="253" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="277">搖桿</text><text class="td" x="1125" y="277">GND</text><text class="td" x="1235" y="277">GND</text><text class="td" x="1348" y="277">共地</text>
+<rect class="sig" x="1025" y="289" width="529" height="36"/><text class="td" x="1036" y="313">搖桿</text><text class="td" x="1125" y="313">VRx</text><text class="td" x="1235" y="313" font-weight="700">GPIO34</text><text class="td" x="1348" y="313">左右</text>
+<rect x="1025" y="325" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="349">搖桿</text><text class="td" x="1125" y="349">VRy</text><text class="td" x="1235" y="349">GPIO35</text><text class="td" x="1348" y="349">上下</text>
+<rect class="sig" x="1025" y="361" width="529" height="36"/><text class="td" x="1036" y="385">搖桿</text><text class="td" x="1125" y="385">SW</text><text class="td" x="1235" y="385" font-weight="700">GPIO25</text><text class="td" x="1348" y="385">按下／衝刺</text>
+<rect x="1025" y="397" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="421">按鈕</text><text class="td" x="1125" y="421">A 紅</text><text class="td" x="1235" y="421">GPIO26</text><text class="td" x="1348" y="421">射擊</text>
+<rect class="sig" x="1025" y="433" width="529" height="36"/><text class="td" x="1036" y="457">按鈕</text><text class="td" x="1125" y="457">B 綠</text><text class="td" x="1235" y="457" font-weight="700">GPIO27</text><text class="td" x="1348" y="457">衝刺</text>
+<rect x="1025" y="469" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="493">按鈕</text><text class="td" x="1125" y="493">C 藍</text><text class="td" x="1235" y="493">GPIO33</text><text class="td" x="1348" y="493">開始／暫停</text>
+<rect x="1025" y="505" width="529" height="36" fill="#f3f6fa"/><text class="td" x="1036" y="529">按鈕</text><text class="td" x="1125" y="529">另一端</text><text class="td" x="1235" y="529">GND</text><text class="td" x="1348" y="529">按下讀 LOW</text>
+<rect class="sig" x="1025" y="541" width="529" height="36"/><text class="td" x="1036" y="565">蜂鳴器</text><text class="td" x="1125" y="565">+</text><text class="td" x="1235" y="565" font-weight="700">GPIO13</text><text class="td" x="1348" y="565">音效</text>
+<rect x="1025" y="577" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="601">蜂鳴器</text><text class="td" x="1125" y="601">−</text><text class="td" x="1235" y="601">GND</text><text class="td" x="1348" y="601">共地</text>
+<rect class="opt" x="1025" y="613" width="529" height="36"/><text class="td" x="1036" y="637">OLED</text><text class="td" x="1125" y="637">VCC</text><text class="td" x="1235" y="637">3.3V</text><text class="td" x="1348" y="637">供電</text>
+<rect x="1025" y="649" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="673">OLED</text><text class="td" x="1125" y="673">GND</text><text class="td" x="1235" y="673">GND</text><text class="td" x="1348" y="673">共地</text>
+<rect class="opt" x="1025" y="685" width="529" height="36"/><text class="td" x="1036" y="709">OLED</text><text class="td" x="1125" y="709">SDA</text><text class="td" x="1235" y="709" font-weight="700">GPIO32</text><text class="td" x="1348" y="709">資料</text>
+<rect x="1025" y="721" width="529" height="36" fill="#e9eff7"/><text class="td" x="1036" y="745">OLED</text><text class="td" x="1125" y="745">SCL</text><text class="td" x="1235" y="745">GPIO17</text><text class="td" x="1348" y="745">時脈</text>
+<path d="M1115 178V757 M1225 178V757 M1338 178V757" stroke="#d2deea" stroke-width="1"/>
+</g>
+<rect x="1025" y="770" width="529" height="31" rx="5" fill="#f3edfc"/><text class="tiny" x="1037" y="791">按鈕／搖桿 SW 使用內部上拉或外接 10kΩ 上拉至 3.3V。</text>
+
+<!-- bottom note -->
+<line x1="36" y1="839" x2="1564" y2="839" stroke="#b8c8da" stroke-width="2"/>
+<text class="foot" x="38" y="866" font-weight="700">所有 GND 共地；ESP32 GPIO 僅接 3.3V 邏輯，勿接 5V。</text>
+<text class="small" x="800" y="866">蜂鳴器直接接 GPIO13 僅限低電流壓電式；較大電流型請加電晶體驅動。</text>
+<text class="tiny" x="38" y="890">接線依使用者提供的 GPIO 配置整理；按鈕及搖桿 SW 按下時讀 LOW。</text>
+<text class="tiny" x="1560" y="890" text-anchor="end">ESP32 遊戲機 · 接線圖</text>
+</svg>
+

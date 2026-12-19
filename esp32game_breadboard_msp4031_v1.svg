@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180">
+<defs>
+ <pattern id="holes" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2.5" fill="#c7d0da"/><circle cx="8.2" cy="8.2" r="1" fill="#f9fbfd" opacity=".9"/></pattern>
+ <style>
+ .bg{fill:#f3f6fb}.panel{fill:#fff;stroke:#afc1d5;stroke-width:2}.title{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:38px;font-weight:700;fill:#192f49}.sub{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:18px;fill:#596d84}.h2{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:21px;font-weight:700;fill:#1c314a}.txt{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:14px;fill:#263b53}.small{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:12px;fill:#42576c}.tiny{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:11px;fill:#52667a}.pin{font-family:Arial,sans-serif;font-size:11px;font-weight:700;fill:#20364d}.pinUsed{font-family:Arial,sans-serif;font-size:11px;font-weight:700;fill:#15583b}.pinOled{font-family:Arial,sans-serif;font-size:11px;font-weight:700;fill:#67439b}.card{fill:#fff;stroke:#c4d1df;stroke-width:1.5}.screen{fill:#142a45;stroke:#d4e0ee;stroke-width:2}.boardlabel{font-family:'Microsoft JhengHei','Noto Sans TC',sans-serif;font-size:14px;fill:#d7e5f2}.board{fill:#173756;stroke:#e5aa27;stroke-width:4}.led{fill:#f4c651}.pinpad{fill:#e9b33a;stroke:#9f7117;stroke-width:1}.usedpad{fill:#72d29d;stroke:#28724b;stroke-width:1}.oledpad{fill:#cbb0f2;stroke:#7152a4;stroke-width:1}.pwrpad{fill:#ffc85c;stroke:#b58423;stroke-width:1}.wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.wirethin{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.shade{filter:none}
+ </style>
+</defs>
+<rect class="bg" width="1800" height="1180"/>
+<text class="title" x="36" y="58">ESP32 太空射擊遊戲機｜麵包板接線示意</text>
+<text class="sub" x="38" y="91">NodeMCU-32S · MSP4031 / ST7796S · 搖桿 · 三個按鈕 · 無源蜂鳴器 · OLED</text>
+<rect x="1450" y="33" width="310" height="44" rx="10" fill="#e9f4ed" stroke="#96c6a7"/><text x="1605" y="61" text-anchor="middle" class="txt" font-weight="700">接腳沿用你提供的配置</text>
+
+<!-- physical breadboard -->
+<rect class="panel" x="285" y="145" width="835" height="900" rx="28" fill="#edf1f5" stroke="#c2ccd6"/>
+<rect x="304" y="170" width="28" height="850" rx="10" fill="#f9fbfd" stroke="#d4dde6"/>
+<rect x="1073" y="170" width="28" height="850" rx="10" fill="#f9fbfd" stroke="#d4dde6"/>
+<line x1="318" y1="188" x2="318" y2="1003" stroke="#e25055" stroke-width="4"/><line x1="328" y1="188" x2="328" y2="1003" stroke="#537bb4" stroke-width="4"/>
+<line x1="1087" y1="188" x2="1087" y2="1003" stroke="#e25055" stroke-width="4"/><line x1="1097" y1="188" x2="1097" y2="1003" stroke="#537bb4" stroke-width="4"/>
+<text class="small" x="307" y="165">+  −</text><text class="small" x="1076" y="165">+  −</text>
+<rect x="345" y="180" width="170" height="820" rx="6" fill="url(#holes)"/>
+<rect x="835" y="180" width="220" height="820" rx="6" fill="url(#holes)"/>
+<rect x="520" y="180" width="300" height="820" fill="#e9edf1"/>
+<rect x="520" y="180" width="300" height="820" fill="url(#holes)" opacity=".45"/>
+<!-- breadboard center channel -->
+<rect x="520" y="568" width="300" height="28" fill="#d4dbe2"/>
+<line x1="520" y1="568" x2="820" y2="568" stroke="#b9c3ce" stroke-width="2"/><line x1="520" y1="596" x2="820" y2="596" stroke="#b9c3ce" stroke-width="2"/>
+
+<!-- exact jumper routes, endpoints match the GPIO pin labels and the table -->
+<!-- TFT power and left-side signals -->
+<path d="M258 352 L278 352 L278 843 L535 843" class="wire" stroke="#e05252"/>
+<path d="M258 369 L292 369 L292 698 L535 698" class="wire" stroke="#343f4b"/>
+<path d="M258 386 L306 386 L306 640 L535 640" class="wire" stroke="#e3b232"/>
+<!-- TFT SPI/control signals route around the top edge to the right-side pins -->
+<path d="M258 403 L275 403 L275 190 L900 190 L900 379 L831 379" class="wire" stroke="#edf2f6"/>
+<path d="M258 420 L287 420 L287 202 L920 202 L920 466 L831 466" class="wire" stroke="#367fca"/>
+<path d="M258 437 L299 437 L299 214 L940 214 L940 350 L831 350" class="wire" stroke="#42a66e"/>
+<path d="M258 454 L311 454 L311 226 L960 226 L960 553 L831 553" class="wire" stroke="#7c62bb"/>
+<path d="M258 488 L323 488 L323 238 L980 238 L980 524 L831 524" class="wire" stroke="#657b8d"/>
+<!-- joystick, 3V3/GND and analog/digital signals to the left pin row -->
+<path d="M267 728 L288 728 L288 321 L535 321" class="wire" stroke="#e05252"/>
+<path d="M267 744 L300 744 L300 698 L535 698" class="wire" stroke="#343f4b"/>
+<path d="M267 760 L312 760 L312 437 L535 437" class="wire" stroke="#35a6bd"/>
+<path d="M267 776 L324 776 L324 466 L535 466" class="wire" stroke="#4f82d3"/>
+<path d="M267 792 L336 792 L336 553 L535 553" class="wire" stroke="#e45f8c"/>
+<!-- button signal leads and common ground -->
+<path d="M267 915 L350 915 L350 582 L535 582" class="wire" stroke="#e05252"/>
+<path d="M267 929 L365 929 L365 611 L535 611" class="wire" stroke="#42a66e"/>
+<path d="M267 943 L380 943 L380 524 L535 524" class="wire" stroke="#367fca"/>
+<path d="M267 957 L395 957 L395 698 L535 698" class="wire" stroke="#343f4b"/>
+<!-- buzzer to GPIO13 and GND, looped around the breadboard edge -->
+<path d="M910 333 L1134 333 L1134 1022 L500 1022 L500 727 L535 727" class="wire" stroke="#e05252"/>
+<path d="M910 358 L1146 358 L1146 1034 L488 1034 L488 698 L535 698" class="wire" stroke="#343f4b"/>
+<!-- OLED I2C, power and ground -->
+<path d="M900 730 L1134 730 L1134 1046 L476 1046 L476 495 L535 495" class="wire" stroke="#8d68c2"/>
+<path d="M900 744 L882 744 L882 611 L831 611" class="wire" stroke="#30a6a5"/>
+<path d="M900 758 L1122 758 L1122 1058 L464 1058 L464 321 L535 321" class="wire" stroke="#e05252"/>
+<path d="M900 772 L870 772 L870 321 L831 321" class="wire" stroke="#343f4b"/>
+
+<!-- NodeMCU board -->
+<rect class="board" x="548" y="255" width="270" height="650" rx="14"/>
+<rect x="570" y="272" width="226" height="30" rx="4" class="led"/><text class="small" x="683" y="293" text-anchor="middle" font-weight="700">ANTENNA</text>
+<rect x="580" y="327" width="206" height="202" rx="8" class="screen"/>
+<text x="683" y="390" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#fff">ESP32</text><text x="683" y="423" text-anchor="middle" class="boardlabel">WROOM-32</text><text x="683" y="462" text-anchor="middle" class="boardlabel" fill="#f4c651">NodeMCU-32S · 38 pin</text>
+<rect x="620" y="805" width="126" height="51" rx="5" fill="#c3ceda" stroke="#788b9f"/><text class="small" x="683" y="837" text-anchor="middle" font-weight="700">USB</text>
+<!-- side headers and labels; mapped to reference NodeMCU-32S pin order -->
+<g id="leftpins">
+<rect x="535" y="312" width="18" height="18" class="pwrpad"/><text class="pin" x="530" y="326" text-anchor="end">3V3</text>
+<rect x="535" y="341" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="355" text-anchor="end">EN</text>
+<rect x="535" y="370" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="384" text-anchor="end">36</text>
+<rect x="535" y="399" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="413" text-anchor="end">39</text>
+<rect x="535" y="428" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="442" text-anchor="end">34</text>
+<rect x="535" y="457" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="471" text-anchor="end">35</text>
+<rect x="535" y="486" width="18" height="18" class="oledpad"/><text class="pinOled" x="530" y="500" text-anchor="end">32</text>
+<rect x="535" y="515" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="529" text-anchor="end">33</text>
+<rect x="535" y="544" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="558" text-anchor="end">25</text>
+<rect x="535" y="573" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="587" text-anchor="end">26</text>
+<rect x="535" y="602" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="616" text-anchor="end">27</text>
+<rect x="535" y="631" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="645" text-anchor="end">14</text>
+<rect x="535" y="660" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="674" text-anchor="end">12</text>
+<rect x="535" y="689" width="18" height="18" class="pwrpad"/><text class="pin" x="530" y="703" text-anchor="end">GND</text>
+<rect x="535" y="718" width="18" height="18" class="usedpad"/><text class="pinUsed" x="530" y="732" text-anchor="end">13</text>
+<rect x="535" y="747" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="761" text-anchor="end">SD2</text>
+<rect x="535" y="776" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="790" text-anchor="end">SD3</text>
+<rect x="535" y="805" width="18" height="18" class="pinpad"/><text class="pin" x="530" y="819" text-anchor="end">CMD</text>
+<rect x="535" y="834" width="18" height="18" class="pwrpad"/><text class="pin" x="530" y="848" text-anchor="end">5V/VIN</text>
+</g>
+<g id="rightpins">
+<rect x="813" y="312" width="18" height="18" class="pwrpad"/><text class="pin" x="836" y="326">GND</text>
+<rect x="813" y="341" width="18" height="18" class="usedpad"/><text class="pinUsed" x="836" y="355">23</text>
+<rect x="813" y="370" width="18" height="18" class="usedpad"/><text class="pinUsed" x="836" y="384">22</text>
+<rect x="813" y="399" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="413">TX</text>
+<rect x="813" y="428" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="442">RX</text>
+<rect x="813" y="457" width="18" height="18" class="usedpad"/><text class="pinUsed" x="836" y="471">21</text>
+<rect x="813" y="486" width="18" height="18" class="pwrpad"/><text class="pin" x="836" y="500">GND</text>
+<rect x="813" y="515" width="18" height="18" class="usedpad"/><text class="pinUsed" x="836" y="529">19</text>
+<rect x="813" y="544" width="18" height="18" class="usedpad"/><text class="pinUsed" x="836" y="558">18</text>
+<rect x="813" y="573" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="587">5</text>
+<rect x="813" y="602" width="18" height="18" class="oledpad"/><text class="pinOled" x="836" y="616">17</text>
+<rect x="813" y="631" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="645">16</text>
+<rect x="813" y="660" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="674">4</text>
+<rect x="813" y="689" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="703">0</text>
+<rect x="813" y="718" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="732">2</text>
+<rect x="813" y="747" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="761">15</text>
+<rect x="813" y="776" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="790">SD1</text>
+<rect x="813" y="805" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="819">SD0</text>
+<rect x="813" y="834" width="18" height="18" class="pinpad"/><text class="pin" x="836" y="848">CLK</text>
+</g>
+
+<!-- TFT module -->
+<rect class="card" x="35" y="250" width="232" height="390" rx="12"/>
+<text class="h2" x="151" y="282" text-anchor="middle">MSP4031 TFT</text>
+<rect x="55" y="300" width="192" height="245" rx="8" class="screen"/>
+<rect x="68" y="313" width="166" height="219" rx="4" fill="#28486b"/>
+<text x="151" y="417" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#e3edf7" font-weight="700">ST7796S</text>
+<text class="small" x="151" y="445" text-anchor="middle" fill="#dce9f5">4-inch SPI TFT</text>
+<text class="small" x="151" y="570" text-anchor="middle" font-weight="700">14P header · no touch</text>
+<rect x="245" y="343" width="18" height="180" fill="#dfb44f"/>
+<g class="tiny" text-anchor="end"><text x="241" y="357">VCC</text><text x="241" y="374">GND</text><text x="241" y="391">CS</text><text x="241" y="408">RST</text><text x="241" y="425">RS</text><text x="241" y="442">MOSI</text><text x="241" y="459">SCK</text><text x="241" y="476">LED</text><text x="241" y="493">MISO</text><text x="241" y="510">CTP/SD</text></g>
+<g fill="#f7f8fa" stroke="#a88637"><circle cx="254" cy="352" r="4"/><circle cx="254" cy="369" r="4"/><circle cx="254" cy="386" r="4"/><circle cx="254" cy="403" r="4"/><circle cx="254" cy="420" r="4"/><circle cx="254" cy="437" r="4"/><circle cx="254" cy="454" r="4"/><circle cx="254" cy="471" r="4"/><circle cx="254" cy="488" r="4"/><circle cx="254" cy="505" r="4"/></g>
+<rect x="48" y="585" width="206" height="39" rx="5" fill="#eaf0f7"/><text class="small" x="151" y="610" text-anchor="middle">SPI 線組 → 麵包板</text>
+
+<!-- joystick breakout -->
+<rect class="card" x="35" y="668" width="232" height="150" rx="12"/>
+<text class="h2" x="151" y="698" text-anchor="middle">搖桿模組</text>
+<rect x="88" y="711" width="126" height="74" rx="12" fill="#e9edf1" stroke="#8699ad" stroke-width="2"/>
+<circle cx="151" cy="748" r="27" fill="#283a4d" stroke="#111e2e" stroke-width="3"/><circle cx="151" cy="748" r="10" fill="#536a81"/>
+<g fill="#d8b45d" stroke="#9a7731"><circle cx="257" cy="728" r="4"/><circle cx="257" cy="744" r="4"/><circle cx="257" cy="760" r="4"/><circle cx="257" cy="776" r="4"/><circle cx="257" cy="792" r="4"/></g>
+<text class="tiny" x="246" y="732" text-anchor="end">3V3</text><text class="tiny" x="246" y="748" text-anchor="end">GND</text><text class="tiny" x="246" y="764" text-anchor="end">VRx</text><text class="tiny" x="246" y="780" text-anchor="end">VRy</text><text class="tiny" x="246" y="796" text-anchor="end">SW</text>
+
+<!-- three tactile buttons -->
+<rect class="card" x="35" y="836" width="232" height="170" rx="12"/>
+<text class="h2" x="151" y="867" text-anchor="middle">三個按鈕</text>
+<g>
+<rect x="62" y="888" width="52" height="62" rx="7" fill="#e25656" stroke="#9f3030" stroke-width="2"/><circle cx="88" cy="917" r="15" fill="#f38a8a" stroke="#9f3030"/><text class="tiny" x="88" y="971" text-anchor="middle">A · GPIO26</text>
+<rect x="124" y="888" width="52" height="62" rx="7" fill="#39a66e" stroke="#26764c" stroke-width="2"/><circle cx="150" cy="917" r="15" fill="#71cf9b" stroke="#26764c"/><text class="tiny" x="150" y="988" text-anchor="middle">B · GPIO27</text>
+<rect x="186" y="888" width="52" height="62" rx="7" fill="#4383ce" stroke="#2a5890" stroke-width="2"/><circle cx="212" cy="917" r="15" fill="#84b1e6" stroke="#2a5890"/><text class="tiny" x="212" y="971" text-anchor="middle">C · GPIO33</text>
+</g>
+
+<!-- buzzer and OLED modules to right of board -->
+<rect class="card" x="910" y="260" width="190" height="125" rx="12"/>
+<text class="h2" x="1005" y="290" text-anchor="middle">無源蜂鳴器</text>
+<path d="M977 322 Q1005 308 1033 322 L1025 358 Q1005 371 985 358 Z" fill="#303e4d" stroke="#101a24" stroke-width="2"/><circle cx="1005" cy="338" r="9" fill="#66798a"/><text class="small" x="1005" y="376" text-anchor="middle">+ GPIO13 · − GND</text>
+<rect class="card" x="900" y="655" width="205" height="190" rx="12"/>
+<text class="h2" x="1002" y="685" text-anchor="middle">OLED 小螢幕</text>
+<rect x="930" y="704" width="145" height="105" rx="8" fill="#142a45" stroke="#73869b" stroke-width="3"/>
+<text x="1002" y="754" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" fill="#76d2a2">OLED</text><text x="1002" y="779" text-anchor="middle" class="tiny" fill="#dce7f1">I²C</text>
+<text class="tiny" x="1002" y="831" text-anchor="middle">SDA 32 · SCL 17</text>
+
+<!-- right wiring table -->
+<rect class="panel" x="1180" y="145" width="590" height="900" rx="10"/>
+<text class="h2" x="1205" y="183">逐腳接線表</text>
+<text class="small" x="1205" y="208">照元件絲印接線；線色僅作示意</text>
+<!-- TFT table -->
+<rect x="1200" y="228" width="550" height="35" rx="5" fill="#dce8f5"/><text class="txt" x="1214" y="252" font-weight="700">MSP4031 TFT · 14-pin</text>
+<g class="small">
+<text x="1214" y="285">VCC</text><text x="1388" y="285" font-weight="700">5V / VIN</text><text x="1540" y="285">供電</text>
+<text x="1214" y="311">GND</text><text x="1388" y="311" font-weight="700">GND</text><text x="1540" y="311">共地</text>
+<text x="1214" y="337">LCD_CS</text><text x="1388" y="337" font-weight="700">GPIO14</text><text x="1540" y="337">片選</text>
+<text x="1214" y="363">LCD_RST</text><text x="1388" y="363" font-weight="700">GPIO22</text><text x="1540" y="363">重置</text>
+<text x="1214" y="389">LCD_RS</text><text x="1388" y="389" font-weight="700">GPIO21</text><text x="1540" y="389">命令／資料</text>
+<text x="1214" y="415">SDI / MOSI</text><text x="1388" y="415" font-weight="700">GPIO23</text><text x="1540" y="415">寫入</text>
+<text x="1214" y="441">SCK</text><text x="1388" y="441" font-weight="700">GPIO18</text><text x="1540" y="441">時脈</text>
+<text x="1214" y="467">SDO / MISO</text><text x="1388" y="467" font-weight="700">GPIO19</text><text x="1540" y="467">選用</text>
+<text x="1214" y="493">LED · CTP · SD_CS</text><text x="1388" y="493" font-weight="700">NC</text><text x="1540" y="493">留空</text>
+</g>
+<line x1="1200" y1="510" x2="1750" y2="510" stroke="#d5dfe9"/>
+<!-- control table -->
+<rect x="1200" y="522" width="550" height="35" rx="5" fill="#e3f2e9"/><text class="txt" x="1214" y="546" font-weight="700">搖桿、按鈕、蜂鳴器、OLED</text>
+<g class="small">
+<text x="1214" y="580">搖桿 VRx / VRy</text><text x="1440" y="580" font-weight="700">GPIO34 / 35</text><text x="1620" y="580">左右／上下</text>
+<text x="1214" y="606">搖桿 SW</text><text x="1440" y="606" font-weight="700">GPIO25</text><text x="1620" y="606">按下</text>
+<text x="1214" y="632">搖桿 VCC / GND</text><text x="1440" y="632" font-weight="700">3V3 / GND</text><text x="1620" y="632">供電</text>
+<text x="1214" y="658">按鈕 A / B / C</text><text x="1440" y="658" font-weight="700">GPIO26 / 27 / 33</text><text x="1620" y="658">另一端接 GND</text>
+<text x="1214" y="684">蜂鳴器 + / −</text><text x="1440" y="684" font-weight="700">GPIO13 / GND</text><text x="1620" y="684">低電流壓電式</text>
+<text x="1214" y="710">OLED VCC / GND</text><text x="1440" y="710" font-weight="700">3V3 / GND</text><text x="1620" y="710">共地</text>
+<text x="1214" y="736">OLED SDA / SCL</text><text x="1440" y="736" font-weight="700">GPIO32 / GPIO17</text><text x="1620" y="736">I²C</text>
+</g>
+<rect x="1200" y="763" width="550" height="112" rx="8" fill="#edf3f8"/>
+<text class="small" x="1216" y="790" font-weight="700">裝配提醒</text>
+<text class="small" x="1216" y="815">• NodeMCU 插在麵包板中央溝槽兩側。</text>
+<text class="small" x="1216" y="839">• TFT 用 5V/VIN；所有 GND 接成共地。</text>
+<text class="small" x="1216" y="863">• GPIO 僅用 3.3V；按鈕與 SW 需上拉。</text>
+<rect x="1200" y="890" width="550" height="126" rx="8" fill="#fff4df" stroke="#edd19a"/>
+<text class="small" x="1216" y="918" font-weight="700">注意</text>
+<text class="small" x="1216" y="943">• 無源蜂鳴器直接接 GPIO13 僅限低電流壓電式。</text>
+<text class="small" x="1216" y="967">  較大電流型需加 NPN 電晶體驅動。</text>
+<text class="small" x="1216" y="993">• OLED 使用 GPIO32／17，後續韌體需指定 I²C 腳位。</text>
+
+<!-- footer -->
+<line x1="36" y1="1070" x2="1764" y2="1070" stroke="#b8c8da" stroke-width="2"/>
+<text class="txt" x="38" y="1100" font-weight="700">示意佈局依你提供的 GPIO 配置；實際插線以右側逐腳表為準。</text>
+<text class="small" x="1760" y="1100" text-anchor="end">ESP32 NodeMCU-32S · MSP4031 · Breadboard layout</text>
+</svg>
+
+
